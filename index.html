@@ -238,6 +238,21 @@ math,.katex math{font-family:LemmaMath,math;font-weight:normal;font-style:normal
 .quiz-panel label{display:grid;gap:8px}.quiz-panel textarea{margin-top:12px;width:100%;display:block;resize:vertical;color:inherit;background:#17181f;border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit}
 .quiz-solution{margin-top:14px;padding:12px;border-inline-start:3px solid var(--accent);background:#17181f}.quiz-solution p{margin-bottom:0}
 #toggleAll[hidden]{display:none}
+.lab-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
+.lab-nav a,.lab-back{color:#a7d1ff;text-decoration:underline;text-underline-offset:.18em}
+.lab-nav a{border:1px solid #496685;border-radius:.5rem;padding:.45rem .65rem}
+.lab-nav a[aria-current]{background:#263f59;border-color:#a7d1ff}
+.lab-planes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.lab-planes figure{margin:0;min-width:0}
+.lab-planes svg{width:100%;display:block;background:#12151f;border-radius:.6rem;max-height:380px;color:#99aac5}
+.lab-planes text{fill:currentColor;font:12px system-ui}
+.lab-axis{stroke:#7786a0;fill:none}.lab-grid{fill:none;stroke:#586786;stroke-width:1}.lab-curve{fill:none;stroke:#a8cdff;stroke-width:2}
+.lab-point{fill:#ffd795;stroke:#21180c;stroke-width:1.5}.lab-secondary{fill:#cfafff}.lab-root{fill:#ff9b9b}
+#labInput{touch-action:none;cursor:crosshair}.lab input[type=range]{width:100%;accent-color:#9fcaff;margin:.5rem 0 0}
+#labValues{font-variant-numeric:tabular-nums}
+@media(max-width:620px){.lab-planes{grid-template-columns:1fr}}
+
+.lab-cut{stroke:#ff9b9b;stroke-width:2;stroke-dasharray:6 4}.lab-curve polygon{stroke-dasharray:5 4}
 </style>
 </head>
 <body>
@@ -279,12 +294,12 @@ const $ = id => doc.getElementById(id);
 const {cards, sources, math, figures, readers, embeddedPages={}} = JSON.parse($('dataset').textContent);
 const subjects = {
 
- c: {name:'ТФКП', sub:'Комплексный анализ', full:'Теория функций комплексного переменного', icon:'complex', secs:['cd','ct','cz']},
+ c: {name:'ТФКП', sub:'Комплексный анализ', full:'Теория функций комплексного переменного', icon:'complex', secs:['cd','ct','cz','cv']},
  m: {name:'Математический анализ', sub:'Третий семестр', full:'Математический анализ (3 семестр)', icon:'analysis', secs:['md','mt','mz']},
  e: {name:'Электромагнетизм', sub:'Общая физика', full:'Электромагнетизм', icon:'atom', secs:['ep','eq']},
  l:{name:'Правоведение',sub:'Подготовка к зачёту',full:'Правоведение',icon:'book',secs:['lq']}
 };
-const sections = {cz:'Подготовка к зачёту',mz:'Подготовка к зачёту',lq:'Вопросы к зачёту',cd:'Определения',ct:'Теоремы и доказательства',md:'Определения',mt:'Теоремы и доказательства',ep:'Теормин',eq:'Экзаменационные вопросы'};
+const sections = {cv:'Интерактивные рисунки',cz:'Подготовка к зачёту',mz:'Подготовка к зачёту',lq:'Вопросы к зачёту',cd:'Определения',ct:'Теоремы и доказательства',md:'Определения',mt:'Теоремы и доказательства',ep:'Теормин',eq:'Экзаменационные вопросы'};
 const paths = {
  search:'<circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.8 4.8"/>',bookmark:'<path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/>',
  files:'<path d="M7 3h8l4 4v12H7z"/><path d="M15 3v5h4M4 7v14h11"/>', layers:'<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
@@ -365,7 +380,9 @@ function body(c){
   return '<div class="block '+(['Определение','Условия','Закон','Границы'].includes(label)?'definition':'')+'"><strong>'+esc(label)+'</strong><p>'+prose(val)+'</p></div>';
  }).join('');
  const jump=c.related?'<a class="readproof" href="#mt/'+c.related+'">Перейти к доказательству →</a>':'';
- return blocks+jump+ticketFigure(c)+readerPanel(c)+'<div class="sourcefoot">'+ico('files')+'<span>'+(c.sec==='eq'||c.code&&c.also?'Программа':'По материалам')+'</span>'+sourceRef(c.ref)+(c.also?' · '+sourceRef(c.also):'')+'</div>';
+ const labReturn=location.hash.split('/')[2];
+ const back=Object.hasOwn(labModes,labReturn)&&[...labModes[labReturn].proofs,...(labModes[labReturn].refs||[])].includes(c.id)?'<p><a class="lab-back" href="#cv/'+labReturn+'">← Вернуться к рисунку</a></p>':'';
+ return back+blocks+jump+ticketFigure(c)+readerPanel(c)+'<div class="sourcefoot">'+ico('files')+'<span>'+(c.sec==='eq'||c.code&&c.also?'Программа':'По материалам')+'</span>'+sourceRef(c.ref)+(c.also?' · '+sourceRef(c.also):'')+'</div>';
 }
 function card(c){
  const marked=saved.has(c.id),isOpen=state.open.has(c.id),s=c.sec[0];
@@ -612,11 +629,159 @@ function drawPractice(){
  }
 }
 
+const labModes = {
+ disk:{name:'Дробно-линейное отображение',proofs:['ct12','cx46'],label:'Параметр a',min:0,max:.8,step:.01,value:.4,
+  formula:'w = (z − a)/(1 − az)', intro:'Меняй a и двигай точку z внутри круга. Сетка и выделенная точка справа показывают образы. Граница единичного диска переходит в себя, а a переходит в 0.'},
+ square:{name:'Целая степень',proofs:['cx44'],refs:['cd4'],label:'Показатель n',min:2,max:8,step:1,value:2,
+  formula:'w = zⁿ', intro:'Перетащи z. Фиолетовые точки отличаются поворотом на 2π/n и переходят в тот же образ. Модуль возводится в степень n, а аргумент умножается на n.'},
+ root:{name:'Корни',proofs:[],refs:['cd1','cd4'],label:'Степень корня n',min:2,max:8,step:1,value:3,
+  formula:'wⁿ = z', intro:'Справа показаны все корни. Они имеют одинаковый модуль и образуют правильный n-угольник. В нуле все значения совпадают.'},
+ exp:{name:'Экспонента',proofs:[],refs:['cd3'],extent:1.55,output:5,
+  formula:'w = exp(z)', intro:'Линии Re z = const переходят в дуги окружностей, а Im z = const — в радиальные отрезки. Радиус равен exp(Re z), угол равен Im z.'},
+ log:{name:'Главная ветвь логарифма',proofs:[],refs:['cd4'],output:3.5,
+  formula:'w = Log(z)', intro:'Ветвь определена вне отрицательной вещественной полуоси и нуля. Подойди к красному разрезу сверху и снизу: мнимая часть стремится к π и −π соответственно.'},
+ multiply:{name:'Умножение',proofs:[],refs:['cd1'],label:'Аргумент множителя, °',min:-180,max:180,step:1,value:40,
+  label2:'Модуль множителя',min2:.1,max2:2,step2:.01,value2:1.35,output:2.1,
+  formula:'w = c · z', intro:'Аргумент c задаёт поворот вокруг нуля, а модуль c — масштаб. Меняй оба параметра и сравни сетки.'},
+ shift:{name:'Сдвиг',proofs:[],refs:['cd1'],label:'Re c',min:-1,max:1,step:.01,value:.5,label2:'Im c',min:-1,max:1,step2:.01,value2:.3,output:2.1,
+  formula:'w = z + c', intro:'Оба ползунка задают вектор переноса. Точки сетки двигаются на один и тот же вектор.'},
+ conjugate:{name:'Сопряжение',proofs:['ct1'],refs:['cd2'],
+  formula:'w = z̄', intro:'Сетка зеркально отражается относительно вещественной оси. Сопряжение меняет ориентацию и не удовлетворяет условиям Коши — Римана.'},
+ sine:{name:'Синус',proofs:[],refs:['cd5'],extent:1.55,output:2.7,
+  formula:'w = sin(z)', intro:'Расположение образа зависит и от действительной, и от мнимой части: действительная часть равна sin(x) cosh(y), мнимая — cos(x) sinh(y).'},
+ winding:{name:'Принцип аргумента',proofs:['cx39'],label:'Радиус контура',min:.3,max:1.35,step:.01,value:.8,
+  formula:'w = z² − 1', intro:'Меняй радиус контура и двигай точку вдоль него. На правом рисунке видно, охватывает ли образ начало координат. Стрелки показывают направление обхода.'}
+};
+const labState=Object.fromEntries(Object.entries(labModes).map(([id,m])=>[id,{value:m.value,value2:m.value2,x:.48,y:.32,angle:.55}]));
+function labMode(){
+ const id=location.hash.split('/')[1];
+ return Object.hasOwn(labModes,id)?id:'disk';
+}
+function labRoots(n,x,y){
+ const radius=Math.hypot(x,y),angle=Math.atan2(y,x);
+ if(radius===0)return [[0,0]];
+ return Array.from({length:n},(_,k)=>{
+  const t=(angle+2*Math.PI*k)/n,r=radius**(1/n);
+  return [r*Math.cos(t),r*Math.sin(t)];
+ });
+}
+function labMap(id,a,x,y,b){
+ const r=Math.hypot(x,y), t=Math.atan2(y,x);
+ if(id==='square')return [r**a*Math.cos(a*t),r**a*Math.sin(a*t)];
+ if(id==='root')return labRoots(a,x,y)[0];
+ if(id==='exp')return [Math.exp(x)*Math.cos(y),Math.exp(x)*Math.sin(y)];
+ if(id==='log')return [Math.log(r),t];
+ if(id==='multiply'){const angle=a*Math.PI/180;return [b*(x*Math.cos(angle)-y*Math.sin(angle)),b*(x*Math.sin(angle)+y*Math.cos(angle))]}
+ if(id==='shift')return [x+a,y+b];
+ if(id==='conjugate')return [x,-y];
+ if(id==='sine')return [Math.sin(x)*Math.cosh(y),Math.cos(x)*Math.sinh(y)];
+ if(id==='winding')return [x*x-y*y-1,2*x*y];
+ const d=(1-a*x)**2+(a*y)**2;
+ return [((x-a)*(1-a*x)-a*y*y)/d,y*(1-a*a)/d];
+}
+function drawLab(){
+ const id=labMode(),mode=labModes[id],s=labState[id];
+ $('listcount').textContent='';
+ $('cards').innerHTML='<div class="lab"><nav aria-label="Рисунки по ТФКП" class="lab-nav">'+
+  Object.entries(labModes).map(([key,m])=>'<a href="#cv/'+key+'"'+(key===id?' aria-current="page"':'')+'>'+m.name+'</a>').join('')+
+  '</nav><div class="quiz-panel"><h3>'+mode.formula+'</h3><p>'+mode.intro+'</p>'+
+  slider('labParam',mode.label,mode.min,mode.max,mode.step,s.value)+
+  slider('labParam2',mode.label2,mode.min2,mode.max2,mode.step2,s.value2)+
+  '<div class="lab-planes"><figure><svg id="labInput" tabindex="0" role="group" aria-label="Плоскость z. Точка перемещается стрелками" viewBox="0 0 320 320"></svg><figcaption>Плоскость z · нажми или перетащи точку</figcaption></figure>'+
+  '<figure><svg id="labOutput" role="img" aria-label="Образ на плоскости w" viewBox="0 0 320 320"></svg><figcaption>Образ на плоскости w</figcaption></figure></div>'+
+  '<p id="labValues"></p><p id="labNote"></p><button class="expand" id="labReset">Сбросить положение</button></div>'+
+  '<div class="quiz-panel"><h3>Теория и доказательства</h3><div class="lab-nav">'+[...mode.proofs,...(mode.refs||[])].map(ref=>'<a href="#'+byId.get(ref).sec+'/'+ref+'/'+id+'">'+esc(byId.get(ref).title)+' →</a>').join('')+'</div></div></div>';
+ function slider(inputId,label,min,max,step,value){
+  return label?'<label for="'+inputId+'">'+label+'</label><input id="'+inputId+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">':'';
+ }
+ const input=$('labInput'),output=$('labOutput');
+ const scaleIn=id==='winding'?100:132/(mode.extent||1);
+ const scaleOut=id==='winding'?48:132/(mode.output||1);
+ const coord=([x,y],scale)=>[160+x*scale,160-y*scale];
+ const path=(fn,scale)=>'<polyline points="'+Array.from({length:161},(_,i)=>coord(fn(i/160),scale).map(x=>x.toFixed(2)).join(',')).join(' ')+'"/>';
+ const marker=(p,scale,cls)=>{const [cx,cy]=coord(p,scale);return '<circle class="'+cls+'" cx="'+cx+'" cy="'+cy+'" r="6"/>'};
+ const ring=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+ const axes='<path class="lab-axis" d="M12 160H308M160 12V308"/><text x="298" y="152">Re</text><text x="168" y="20">Im</text>';
+ const fmt=n=>n.toFixed(2).replace('-0.00','0.00');
+ const complex=([x,y])=>fmt(x)+(y<0?' − ':' + ')+fmt(Math.abs(y))+'i';
+ function render(){
+  const a=s.value, r=id==='winding'?a:1;
+  const z=id==='winding'?ring(r,s.angle):[s.x,s.y];
+  const map=p=>labMap(id,a,...p,s.value2);
+  const onCut=id==='log'&&z[0]<=0&&Math.abs(z[1])<1e-8;
+  const images=onCut?[]:id==='root'?labRoots(a,...z):[map(z)];
+  const traces=[];
+  if(mode.extent){
+   for(const c of [-1.4,-1,-.5,0,.5,1,1.4]){
+    traces.push(t=>[c,2.8*t-1.4],t=>[2.8*t-1.4,c]);
+   }
+  }else if(id==='log'){
+   for(const radius of [.06,.15,.3,.5,.75,1])traces.push(t=>ring(radius,6.28*t-3.14));
+   for(let i=-5;i<=5;i++)traces.push(t=>ring(.04+.96*t,i*Math.PI/6));
+  }else if(id!=='winding'&&id!=='root'){
+   for(const radius of [.25,.5,.75,1])traces.push(t=>ring(radius,2*Math.PI*t));
+   for(let i=0;i<12;i++)traces.push(t=>ring(t,i*Math.PI/6));
+  }
+  const boundary=t=>ring(r,2*Math.PI*t);
+  function paint(svg,transform,scale,points){
+   const left=svg===input;
+   const showBoundary=!mode.extent&&id!=='log'&&(id!=='root'||left);
+   svg.innerHTML=axes+'<g class="lab-grid">'+traces.map(fn=>path(t=>transform(fn(t)),scale)).join('')+'</g>'+
+    (showBoundary?'<g class="lab-curve">'+path(t=>transform(boundary(t)),scale)+'</g>':'')+
+    (left&&id==='log'?'<path class="lab-cut" d="M28 160H160"/>':'')+
+    (!left&&id==='root'&&images.length>1?'<g class="lab-curve"><polygon points="'+images.map(pt=>coord(pt,scale).join(',')).join(' ')+'"/></g>':'')+
+    (id==='winding'?'<g class="lab-curve">'+[.10,.35,.60,.85].map(t=>{
+       const [x,y]=coord(transform(boundary(t)),scale),[u,v]=coord(transform(boundary(t+.002)),scale);
+       const angle=Math.atan2(v-y,u-x)*180/Math.PI;
+       return '<path d="M-5 -4L2 0L-5 4" transform="translate('+x+' '+y+') rotate('+angle+')"/>';
+     }).join('')+'</g>':'')+
+    (id==='square'&&left&&Math.hypot(...z)>0?labRoots(a,...map(z)).filter(p=>Math.hypot(p[0]-z[0],p[1]-z[1])>1e-8).map(p=>marker(p,scale,'lab-secondary')).join(''):'')+
+    (id==='winding'&&svg===input?marker([1,0],scale,'lab-root')+marker([-1,0],scale,'lab-root'):'')+
+    (id==='winding'&&svg===output?marker([0,0],scale,'lab-root'):'')+points.map(p=>marker(p,scale,'lab-point')).join('');
+  }
+  paint(input,p=>p,scaleIn,[z]);paint(output,map,scaleOut,images);
+  const parameters=[[mode.label,a],[mode.label2,s.value2]].filter(([label])=>label).map(([label,v])=>label+' = '+fmt(v));
+  const result=onCut?'Log(z) здесь не определён':images.map((w,k)=>(id==='root'?'w'+(k+1):'w')+' = '+complex(w)).join('  ·  ');
+  $('labValues').textContent=[...parameters,'z = '+complex(z),result].join('  ·  ');
+  $('labNote').textContent=id==='winding'?(a===1?'Контур проходит через нули ±1. Аргумент на контуре не определён, теорема здесь неприменима.':a<1?'Нулей внутри: 0. Изменение аргумента: 0.':'Нулей внутри: 2. Изменение аргумента: 4π.'):'';
+ }
+ function position(x,y){
+  if(id==='winding')s.angle=Math.atan2(y,x);
+  else if(mode.extent){const clamp=v=>Math.max(-1.4,Math.min(1.4,v));s.x=clamp(x);s.y=clamp(y)}
+  else{const len=Math.max(1,Math.hypot(x,y)/.995);s.x=x/len;s.y=y/len}
+  render();
+ }
+ function pointer(event){
+  const pt=input.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+  const local=pt.matrixTransform(input.getScreenCTM().inverse());
+  position((local.x-160)/scaleIn,(160-local.y)/scaleIn);
+ }
+ input.onpointerdown=e=>{input.setPointerCapture(e.pointerId);pointer(e)};
+ input.onpointermove=e=>{if(input.hasPointerCapture(e.pointerId))pointer(e)};
+ input.onkeydown=e=>{
+  const delta={ArrowLeft:[-.04,0],ArrowRight:[.04,0],ArrowUp:[0,.04],ArrowDown:[0,-.04]}[e.key];
+  if(!delta)return;
+  e.preventDefault();
+  if(id==='winding'){s.angle+=(delta[0]+delta[1])*2;render()}else position(s.x+delta[0],s.y+delta[1]);
+ };
+ for(const [inputId,key] of [['labParam','value'],['labParam2','value2']]){
+  const el=$(inputId);if(el)el.oninput=e=>{s[key]=Number(e.target.value);render()};
+ }
+ $('labReset').onclick=()=>{
+  Object.assign(s,{value:mode.value,value2:mode.value2,x:.48,y:.32,angle:.55});
+  if($('labParam'))$('labParam').value=s.value;
+  if($('labParam2'))$('labParam2').value=s.value2;
+  render();
+ };
+ render();
+}
+
 function refresh(){
+ const diagram=state.mode==="section"&&state.sec==="cv";
  const practice=state.mode==="section"&&Boolean(practiceBank[state.sec]);
- $("toggleAll").hidden=practice;
- $("topics").parentElement.hidden=practice;
- $("topicSelect").parentElement.hidden=practice;
+ $("toggleAll").hidden=practice||diagram;
+ $("topics").parentElement.hidden=practice||diagram;
+ $("topicSelect").parentElement.hidden=practice||diagram;
  const filterMode=state.mode==='section'&&state.sec==='mt';
  $('typefilters').hidden=!filterMode;
  $('typefilters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===(state.kind||''))));
@@ -626,6 +791,7 @@ function refresh(){
  $('listcount').textContent=visible.length;
  $('saved').setAttribute('aria-pressed',String(state.mode==='saved'));
  $('clear').hidden=!state.query;$('shortcut').hidden=!!state.query;
+ if(diagram){drawLab();setStatus('Интерактивные рисунки ТФКП');return}
  if(practice){drawPractice();setStatus('Подготовка к зачёту');return}
  $('cards').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty"><h3>'+(state.mode==='search'?'Совпадений нет':state.mode==='saved'&&!saved.size?'Пока нет закладок':'Нет карточек')+'</h3><p>'+(state.mode==='search'?'Попробуйте название закона, фамилию автора или номер билета.':state.mode==='saved'&&!saved.size?'Нажмите значок закладки у карточки, чтобы вернуться к ней перед экзаменом.':'Выберите другую тему или предмет.')+'</p><button data-reset>Открыть справочник</button></div>';
  updateAll();setStatus($('listTitle').textContent+'. '+cardCount(visible.length));
