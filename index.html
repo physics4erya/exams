@@ -288,6 +288,62 @@ math,.katex math{font-family:LemmaMath,math;font-weight:normal;font-style:normal
 .mathPair .readproof:hover,.mathPair .readproof:focus-visible{border-color:var(--accent)}
 .exact-definition button.statementClip{overflow:hidden;width:min(100%,54rem);height:auto;min-height:0;background:white}
 .exact-definition .statementClip img{width:100%;height:100%;object-fit:cover;object-position:top left}
+</style><style>.toTree,.treeBack{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:.89rem;text-decoration:none}
+.toTree{margin:12px 0}
+.toTree:hover,.treeBack:hover{text-decoration:underline}
+.toTree svg{width:18px;height:18px}
+.knowledge{min-width:0;container-type:inline-size}
+.knowledge a{text-decoration:none}
+.treeBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;color:var(--muted);font-size:14px}
+.treeSearch{display:flex;align-items:center;gap:9px;padding:8px 13px;background:var(--surface);border:1px solid var(--border);border-radius:11px;width:min(62%,285px)}
+.treeSearch:focus-within{border-color:var(--accent)}
+.treeSearch svg{width:17px;height:17px;flex-shrink:0}
+.treeSearch input{width:100%;min-width:0;background:none;color:var(--ink);outline:none;border:none;padding:0}
+.treeSearch input::placeholder{color:var(--muted)}
+#treeMap{position:relative;display:grid;grid-template-columns:31% 24% 31%;justify-content:space-between;align-items:center;isolation:isolate;gap:0;overflow:hidden;padding:28px 2.4%;background:radial-gradient(ellipse at center,#25243b77,transparent 70%),radial-gradient(#343745 0.8px,transparent 1px) 0 0/19px 19px,#14171e;border:1px solid var(--border);border-radius:18px}
+#treeLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#treeLines path{fill:none;stroke-width:1.55;opacity:.65}
+.treeSide{display:grid;min-width:0;gap:15px}
+.treeSide h4{margin:0;color:var(--muted);font-size:.86rem;font-weight:550}
+.treeLeaf{position:relative;display:flex;align-items:center;gap:11px;background:linear-gradient(115deg,color-mix(in srgb,var(--twig) 9%,#191c24),#1a1d26);border:1px solid color-mix(in srgb,var(--twig) 32%,#191c24);color:var(--ink);padding:11px 12px;border-radius:13px;font-size:clamp(13px,1.52cqw,16px);font-weight:550;min-height:73px;line-height:1.32;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+.treeLeaf:is(:hover,:focus-visible){color:var(--twig);border-color:var(--twig);box-shadow:0 0 20px color-mix(in srgb,var(--twig) 10%,transparent)}
+.treeSymbol{display:grid;place-items:center;flex:0 0 34px;height:38px;font:25px LemmaMath,Georgia,serif;color:var(--twig)}
+.treeLeaf small{display:block;color:var(--muted);font:400 12px/1.5 system-ui;margin-top:3px}
+.treeLeaf .icon{flex:none;margin-left:auto;transform:rotate(-90deg);height:15px;width:15px;color:var(--twig)}
+#treeCenter{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 10px 20px;border:1px solid color-mix(in srgb,var(--twig) 50%,#171a20);border-radius:22px;background:radial-gradient(ellipse at top,#353350,#1d202c 86%);box-shadow:0 0 50px #9282fd13;color:var(--ink)}
+#treeArt{width:100%;max-width:205px}
+#treeCenter h3{margin:6px 0 0;font-size:clamp(16px,2.1cqw,23px);line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere;max-width:100%}
+#treeCenter small{color:var(--twig);line-height:1.35;font-size:13px}
+#treeMap.focused{grid-template-columns:29% 30% 29%;min-height:280px}
+.focused .treeLeaf{min-height:52px;padding:12px 10px;gap:6px;font-size:clamp(13px,1.42cqw,15px)}
+.focused .treeSymbol{flex-basis:20px;height:auto;font:18px system-ui}
+.focused #treeCenter{padding:21px 14px;background:linear-gradient(155deg,color-mix(in srgb,var(--twig) 15%,#171b23),#1c1e28)}
+.focused #treeCenter h3{margin:12px 0;font-size:clamp(16px,1.85cqw,21px)}
+.treeRead{color:var(--twig);padding:8px;border:1px solid #ffffff20;background:#0002;border-radius:9px;font-size:14px;margin-top:6px;width:100%}
+.treeRead:hover,.treeRead:focus-visible{background:var(--twig);color:#171a22}
+#treeTopics h3{font-size:1.12rem;margin:24px 0 8px}
+.treeRow{padding:13px 10px;display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--ink);border-bottom:1px solid var(--border);font-size:15px;line-height:1.4}
+.treeRow small{color:var(--muted);flex-shrink:0}
+.treeRow:is(:hover,[aria-current],:focus-visible){background:var(--wash);color:var(--accent)}
+#treeResults{max-height:42vh;overflow:auto;background:var(--surface);margin-bottom:14px;padding:8px 12px;border-radius:12px}
+#treeReader{scroll-margin:20px}
+#treeReader>.treeBack{margin:14px 0}
+#treeReader .toTree{display:none}
+@container(max-width:669px){
+ #treeMap,#treeMap.focused{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:15px 12px 18px 34px}
+ #treeCenter{order:-1;padding:13px}
+ #treeMap.overview #treeCenter{flex-direction:row;gap:10px;padding:6px 14px;text-align:left}
+ #treeArt{width:72px}
+ #treeCenter h3{font-size:18px;margin:0}
+ .treeSide{gap:10px}
+ .treeSide:empty{display:none}
+ .treeSide h4{margin-top:5px}
+ .treeLeaf{padding:9px;min-height:55px;font-size:14px}
+ .treeRow{align-items:flex-start;flex-direction:column;gap:5px}
+ .treeSymbol{height:30px}
+ .treeBar{gap:6px}
+ .treeSearch{padding:8px;width:57%}
+}
 </style></head>
 <body>
 <a class="skip" href="#catalog">К материалам</a>
@@ -335,15 +391,16 @@ const subjects = {i:{name:'Интегральные уравнения',sub:'Р�
  o:{name:'Оптика',sub:'Волны и свет',full:'Оптика',icon:'analysis',secs:['oz','oe']},
 
 
- c: {name:'ТФКП', sub:'Комплексный анализ', full:'Теория функций комплексного переменного', icon:'complex', secs:['cd','ct','cz','cv']},
- m: {name:'Математический анализ', sub:'Третий семестр', full:'Математический анализ (3 семестр)', icon:'analysis', secs:['md','mt','mz']},
+ c: {name:'ТФКП', sub:'Комплексный анализ', full:'Теория функций комплексного переменного', icon:'complex', secs:['cd','ct','ctree','cz','cv']},
+ m: {name:'Математический анализ', sub:'Третий семестр', full:'Математический анализ (3 семестр)', icon:'analysis', secs:['md','mt','mv','mz']},
  e: {name:'Электромагнетизм', sub:'Общая физика', full:'Электромагнетизм', icon:'atom', secs:['ep','eq']},
  l:{name:'Правоведение',sub:'Подготовка к зачёту',full:'Правоведение',icon:'book',secs:['lq']},
  k:{name:'Теормех',sub:'Теоретическая механика',full:'Теоретическая механика',icon:'layers',secs:['kf']},
  d:{name:'Диффуры',full:'Дифференциальные уравнения',sub:'Подготовка к зачёту',icon:'analysis',secs:['dm','dz']},
 };
-const sections = {im:'Разбор семинаров',xe:'Экзаменационные билеты',oe:'Экзаменационные вопросы',oz:'Варианты теормина',dm:'Методы решения',dz:'Подготовка к зачёту',kf:'Определения и формулы',cv:'Интерактивные рисунки',cz:'Подготовка к зачёту',mz:'Подготовка к зачёту',lq:'Вопросы к зачёту',cd:'Определения',ct:'Теоремы и доказательства',md:'Определения',mt:'Теоремы и доказательства',ep:'Теормин',eq:'Экзаменационные вопросы'};
+const sections = {mv:'Дерево теорем',ctree:'Дерево теорем',im:'Разбор семинаров',xe:'Экзаменационные билеты',oe:'Экзаменационные вопросы',oz:'Варианты теормина',dm:'Методы решения',dz:'Подготовка к зачёту',kf:'Определения и формулы',cv:'Интерактивные рисунки',cz:'Подготовка к зачёту',mz:'Подготовка к зачёту',lq:'Вопросы к зачёту',cd:'Определения',ct:'Теоремы и доказательства',md:'Определения',mt:'Теоремы и доказательства',ep:'Теормин',eq:'Экзаменационные вопросы'};
 const paths = {
+ branch:'<path d="M12 20v-9M5 8v3h14V8M12 11V6"/><circle cx="5" cy="6" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/>',
  search:'<circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.8 4.8"/>',bookmark:'<path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/>',
  files:'<path d="M7 3h8l4 4v12H7z"/><path d="M15 3v5h4M4 7v14h11"/>', layers:'<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
  cards:'<rect x="6" y="7" width="14" height="13" rx="2"/><path d="M16 4H5a2 2 0 0 0-2 2v10M9 11h8M9 15h5"/>',
@@ -541,7 +598,7 @@ function body(c){
 function card(c){
  const marked=saved.has(c.id),isOpen=state.open.has(c.id),s=c.sec[0];
  const tag=[state.mode==='section'?'':scopeNames[s],c.code,c.topic].filter(Boolean).join(' · ');
- return '<article class="card" data-id="'+c.id+'" data-s="'+s+'"><div class="cardHead"><details'+(isOpen?' open':'')+'><summary><span class="serial">'+String(c.num).padStart(2,'0')+'</span><span class="cardcopy"><span class="tag">'+esc(tag)+'</span><span class="cardtitle">'+((c.sec==='eq'||c.sec==='oe'||c.sec==='xe')?'Билет '+c.num+'. ':'')+prose(c.mathTitle||c.title)+'</span><span class="lead">'+prose(c.lead)+'</span></span><span class="chev">'+ico('chev')+'</span></summary><div class="detailbody">'+(isOpen?body(c):'')+'</div></details><button class="savecard" aria-label="'+(marked?'Убрать из закладок':'Добавить в закладки')+' — '+esc(c.title)+'" title="'+(marked?'Убрать из закладок':'Добавить в закладки')+'" aria-pressed="'+marked+'">'+ico('bookmark')+'</button></div></article>';
+ return '<article class="card" data-id="'+c.id+'" data-s="'+s+'"><div class="cardHead"><details'+(isOpen?' open':'')+'><summary><span class="serial">'+String(c.num).padStart(2,'0')+'</span><span class="cardcopy"><span class="tag">'+esc(tag)+'</span><span class="cardtitle">'+((c.sec==='eq'||c.sec==='oe'||c.sec==='xe')?'Билет '+c.num+'. ':'')+prose(c.mathTitle||c.title)+'</span><span class="lead">'+prose(c.lead)+'</span></span><span class="chev">'+ico('chev')+'</span></summary><div class="detailbody">'+(isOpen?body(c)+treeLink(c):'')+'</div></details><button class="savecard" aria-label="'+(marked?'Убрать из закладок':'Добавить в закладки')+' — '+esc(c.title)+'" title="'+(marked?'Убрать из закладок':'Добавить в закладки')+'" aria-pressed="'+marked+'">'+ico('bookmark')+'</button></div></article>';
 }
 function matches(c){
  const exact=state.query.trim().match(/^(?:билет(?:а|у)?|вопрос(?:а|у)?)\s*(?:№|номер|#)?\s*(\d{1,2})[.\s]*$/i);
@@ -573,7 +630,7 @@ function drawNav(base){
 
  $('subjects').innerHTML=sessionSubjects.map(([key,s])=>'<button class="subject '+key+'" data-subject="'+key+'" aria-pressed="'+(selected===key)+'" aria-label="'+esc(s.full)+'"><span class="glyph">'+ico(s.icon)+'</span><span class="subjecttext"><span class="subjecttitle">'+(key==='m'?'<span class="fullname">Математический анализ</span><span class="shortname">Мат. анализ</span>':key==='e'?'Электро&shy;магнетизм':s.name)+'</span><span class="subjectsub">'+s.sub+'</span></span><span class="pick">'+(selected===key?ico('check'):'')+'</span></button>').join('');
  $('sections').parentNode.querySelector('.eyelabel').textContent=alt?'Предметы':'Разделы';
- const buttons=alt?[['','Все предметы','grid'],...sessionSubjects.map(([k,v])=>[k,v.name,v.icon])]:subjects[current].secs.map(k=>[k,sections[k],k==='ep'?'bolt':k.endsWith('d')?'book':'proof']);
+ const buttons=alt?[['','Все предметы','grid'],...sessionSubjects.map(([k,v])=>[k,v.name,v.icon])]:subjects[current].secs.map(k=>[k,sections[k],treeGroups.has(k)?'branch':k==='ep'?'bolt':k.endsWith('d')?'book':'proof']);
  $('sections').innerHTML=buttons.map(([id,name,icon])=>{const on=alt?state.scope===id:state.sec===id;return '<button class="sideitem '+(on?'on':'')+'" data-nav="'+id+'" aria-pressed="'+on+'">'+ico(icon)+esc(name)+'</button>'}).join('');
  const subset=base.filter(c=>!alt||!state.scope||c.sec[0]===state.scope);
  const counts=new Map();subset.forEach(c=>counts.set(c.topic,(counts.get(c.topic)||0)+1));
@@ -1028,7 +1085,8 @@ methodSelect.onchange=()=>{if(methodSelect.value)go('dm/'+methodSelect.value)};
 function refresh(){
  $('methodJumpWrap').hidden=!(state.sec==='dm'&&state.mode==='section');
  methodSelect.value=state.open.size===1?[...state.open][0]:'';
- const diagram=state.mode==="section"&&state.sec==="cv";
+ const tree=state.mode==="section"&&treeGroups.has(state.sec);
+ const diagram=tree||state.mode==="section"&&state.sec==="cv";
  const practice=state.mode==="section"&&Boolean(practiceBank[state.sec]);
  $("toggleAll").hidden=practice||diagram;
  $("topics").parentElement.hidden=practice||diagram||(state.mode==="section"&&state.sec==="cd");
@@ -1042,6 +1100,8 @@ function refresh(){
  $('listcount').textContent=visible.length;
  $('saved').setAttribute('aria-pressed',String(state.mode==='saved'));
  $('clear').hidden=!state.query;$('shortcut').hidden=!!state.query;
+ if(tree){drawTree();return}
+ treeObserver.disconnect();
  if(diagram){drawLab();setStatus('Интерактивные рисунки ТФКП');return}
  if(practice){drawPractice();setStatus('Подготовка к зачёту');return}
  $('cards').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty"><h3>'+(state.mode==='search'?'Совпадений нет':state.mode==='saved'&&!saved.size?'Пока нет закладок':'Нет карточек')+'</h3><p>'+(state.mode==='search'?'Попробуйте название закона, фамилию автора или номер билета.':state.mode==='saved'&&!saved.size?'Нажмите значок закладки у карточки, чтобы вернуться к ней перед экзаменом.':'Выберите другую тему или предмет.')+'</p><button data-reset>Открыть справочник</button></div>';
@@ -1103,7 +1163,7 @@ $('topics').addEventListener('click',e=>{const b=e.target.closest('[data-topic]'
 $('topicSelect').onchange=()=>{state.topic=$('topicSelect').value;refresh()};
 function mirrorDetail(d){
  const id=d.closest('.card').dataset.id;
- if(d.open){state.open.add(id);const el=d.querySelector('.detailbody');if(!el.childElementCount)el.innerHTML=body(byId.get(id))}
+ if(d.open){state.open.add(id);const el=d.querySelector('.detailbody');if(!el.childElementCount)el.innerHTML=body(byId.get(id))+treeLink(byId.get(id))}
  else state.open.delete(id);
 }
 $('cards').addEventListener('toggle', e=>{if(e.target.tagName!=='DETAILS'||!e.target.isConnected)return;
@@ -1137,6 +1197,224 @@ $('dialogclose').onclick=()=>$('sourcesdialog').close();
 $('sourcesdialog').addEventListener('click',e=>{if(e.target!==$('sourcesdialog'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 doc.addEventListener('keydown',e=>{if(!$('upcoming').hidden||$('sourcesdialog').open||sessionFour(state.sec[0]))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('query').focus();$('query').select()}else if(e.key==='Escape'&&doc.activeElement===$('query')&&$('query').value){$('query').value='';applySearch()}});
 window.addEventListener('hashchange',readRoute);
+// Study paths connect related concepts in a suggested reading order.
+const treeSubjects={
+ mv:[
+  ['Поверхностные интегралы','∬',6],['Векторные поля','∇',11],
+  ['Числовые ряды','Σ',17],['Функциональные ряды','ƒ',41],
+  ['Несобственные интегралы','∞',63],['Интегралы с параметром','λ',76],
+  ['Кратные интегралы','∭',87],['Ряды Фурье','π',93],
+  ['Интеграл Фурье','∫',118],['Обобщённые функции','δ','md12']
+ ],
+ ctree:[
+  ['Числа и функции','ℂ','cd1','cd1 cd2 cd3 cd4 cd5 ct13'],
+  ['Дифференцируемость','∂','ct1','cd6 cd14 ct1'],
+  ['Теоремы Коши','∮','ct3','cd8 ct2 cx4 cx5 ct14 ct15 ct3 ct16'],
+  ['Свойства функций','ƒ','ct5','cx11 ct5 cx12 ct4 cx55 ct21'],
+  ['Ряды и продолжение','Σ','ct7','cx14 cx15 ct6 cx17 cx18 ct7 cx20 cx21 ct8 cx24 cx25 ct9'],
+  ['Особые точки','∞','cx28','cd9 ct17 cx28 ct18'],
+  ['Вычеты и интегралы','∫','ct10','cd10 ct19 ct10 cx32 cx33 ct20 cx35 cx36 cx37 cx38 cx39 ct11'],
+  ['Конформные отображения','↦','ct12','cd11 cx42 cx43 cx44 cx45 cx46 cx47 cd12 ct12 cx49 cx50 cx56 cd15'],
+  ['Гармонические функции','Δ','cx52','cd7 cx51 cx52 cd16 cx57'],
+  ['Преобразование Лапласа','ℒ','ct22','cd13 ct22 cx54']
+ ]
+};
+const treeColors=['#84e5c4','#82ccff','#b8a5ff','#fac08a','#ef9fca'];
+const treeRoot=new Map();
+const treeGroups=new Map();
+const treeNodes=new Map();
+const cardNumber=new Map();
+for(const c of cards){
+ if(c.sec==='mt'&&c.kind==='statement')cardNumber.set(String(c.num),c.id);
+}
+function nodeId(key){return cardNumber.get(String(key))||key}
+for(const [section,topics] of Object.entries(treeSubjects)){
+ const groups=topics.map(([title,symbol,first,ids],i)=>{
+  const members=ids?ids.split(' ').map(id=>byId.get(id)):cards.filter(c=>
+   (c.sec==='md'||c.sec==='mt'&&c.kind==='statement')&&parseInt(c.topic,10)===i+1);
+  const group={section,title,symbol,first:nodeId(first),color:treeColors[i%5],members};
+  for(const c of members){
+   treeNodes.set(c.id,{card:c,group,prev:new Set(),next:new Set(),extras:[]});
+   treeRoot.set(c.id,c.id);
+  }
+  return group;
+ });
+ treeGroups.set(section,groups);
+}
+for(const c of cards){
+ const main=c.kind==='proof'&&c.sec==='mt'?mathLinks.get(c.id)?.[0]:
+  c.id.startsWith('cq')?c.prerequisite:null;
+ if(!treeNodes.has(main))continue;
+ treeRoot.set(c.id,main);
+ treeNodes.get(main).extras.push(c);
+}
+const pathsToStudy=[
+ 'md1 1 2','md2 3 4 5 7','mq2-6 6 10а','mq2-3 6','mq2-7 5','mq2-2 7 12',
+ 'md3 14 15 16','md3 mq2-8 11 13','mq2-2 mq2-4 15','mq2-3 mq2-5 16',
+ 'mq2-9 12 13','10а 11','mq2-8 10а','mq3-1 md4 17 18','18 mq3-3','md4 19 20 21',
+ '20 22','20 23','md4 mq3-4 37а 26','md4 mq3-5 27','17 24 25','17 40',
+ 'md5 39 43 45','md5 mq4-3','md5 mq4-2 40 41 44 46','mq4-2 mq4-4',
+ 'mq3-4 41','25 42 44','40 42','43 44','45 46','md5 47 48','41 48','41 101',
+ 'mq4-7 49','mq4-8 49','md13 61а 62а','md13 mq4-6 62а',
+ 'md6 63 65 67','mq5-2 64 66','20 65','23 65','25 67','63 76 78 80',
+ '64 77 79','67 79','md7 76','md7 mq6-3','mq6-2 mq6-4','mq6-2 77','41 78',
+ '73 80 81','74 81','75 82','76 82','80 md8','82 md8','mq7-1 87 89а','md9 89а',
+ 'mq8-1 mq8-2 93','mq8-1 106а 107а 93','mq8-3 md10 90 91','90 92 118','90 93',
+ 'mq8-5 mq8-7 mq8-10','mq8-1 mq8-6 mq8-7','mq8-8 mq8-9 94 95 96 97 98','94 mq8-10 99',
+ 'mq8-11 99 100 111а','mq8-12 100','md10 101 102','46 102',
+ '103 104','103 105','99 105','93 118 119 120 123','107а 118',
+ 'md11 120 121 124','120 122 125','mq10-1 mq10-2 mq10-3 mq10-5 mq10-6',
+ 'mq10-4 mq10-5','mq10-6 mq10-7 mq10-8 mq10-9','mq10-6 md14 md12 127а 128а',
+ 'mq10-8 129а','md12 129а','mq10-6 mq10-12 mq10-13','mq10-6 mq10-14 mq10-15',
+ 'mq10-1 mq10-16','md12 mq10-16',
+ 'cd1 cd2 ct13 cd6 ct1 cd7','cd1 cd3 cd4 cd5','cd6 cd14 ct1','cd6 ct2 ct14 ct3 ct16 ct5 ct21',
+ 'cd8 ct2 ct3 cx11 ct4 cx55','ct1 cx4 cx5 ct14','ct2 ct15 cx12','ct16 ct7',
+ 'cx14 cx15 cx20','ct6 cx17 cx18 ct7 cx21 ct8 cx24 cx25','ct7 ct9 cd9 ct17',
+ 'cd9 cx28 ct18','ct9 cd10 ct19 ct10 cx32','cx28 ct19','ct14 ct10 cx33',
+ 'ct10 cx39 ct11','ct20 cx38','cx35 cx38','cx36 cx37','cx33 cx38','ct20 cx35','ct20 cx36',
+ 'ct4 cx42 cx43 cx44','cd11 cx44 cx45 cx46 cx47','cd11 cd12 ct12 cx49 cx50',
+ 'cd12 cx56','cd12 cd15','cd7 cx51 cx52 cd16 cx57','ct4 cx52','cd13 ct22 cx54'
+];
+for(const path of pathsToStudy){
+ const ids=path.split(' ').map(nodeId);
+ for(let i=1;i<ids.length;i++){
+  const a=treeNodes.get(ids[i-1]),b=treeNodes.get(ids[i]);
+  a.next.add(b.card.id);
+  b.prev.add(a.card.id);
+ }
+}
+function treeLink(c){
+ const id=treeRoot.get(c.id);
+ if(!id)return '';
+ return '<a class="toTree" href="#'+treeNodes.get(id).group.section+'/'+id+'">'+ico('branch')+' В дереве теорем</a>';
+}
+function treeType(c){
+ if(c.kind==='proof')return 'Доказательство';
+ if(c.sec==='md')return 'Определение';
+ if(c.sec==='cd')return c.id.startsWith('cq')?'Вопрос '+c.num:'Понятие';
+ return c.sec==='ct'?'Теория и доказательство':'Формулировка';
+}
+function treeHref(id){return '#'+treeNodes.get(id).group.section+'/'+id}
+function drawBranches(){
+ const map=$('treeMap');
+ if(!map)return;
+ const svg=$('treeLines'),root=$('treeCenter');
+ const bounds=map.getBoundingClientRect(),center=root.getBoundingClientRect();
+ const mobile=bounds.width<670;
+ const cx=center.left+center.width/2-bounds.left,cy=center.top+center.height/2-bounds.top;
+ let lines='';
+ for(const node of map.querySelectorAll('.treeLeaf')){
+  const box=node.getBoundingClientRect();
+  const color=getComputedStyle(node).getPropertyValue('--twig');
+  const left=box.left<center.left;
+  const x=(left?box.right:box.left)-bounds.left,y=box.top+box.height/2-bounds.top;
+  const start=cx+(left?-1:1)*center.width*.43;
+  const mid=(start+x)/2;
+  const path=mobile?'M'+cx+' '+cy+' H14 V'+y+' H'+(box.left-bounds.left):
+   'M'+start+' '+cy+' C'+mid+' '+cy+' '+mid+' '+y+' '+x+' '+y;
+  lines+='<path d="'+path+'" stroke="'+color+'"/><circle cx="'+(mobile?box.left-bounds.left:x)+'" cy="'+y+'" r="3" fill="'+color+'"/>';
+ }
+ svg.innerHTML=lines;
+}
+const treeObserver=new ResizeObserver(drawBranches);
+function paintTree(){
+ const canvas=$('treeArt');
+ if(!canvas)return;
+ const g=canvas.getContext('2d');
+ g.scale(2,2);
+ g.lineCap='round';
+ let seed=115;
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ function branch(x,y,angle,length,level){
+  const u=x+Math.sin(angle)*length,v=y-Math.cos(angle)*length;
+  g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+(u-x)*.35,y+(v-y)*.68,u,v);
+  g.lineWidth=.65+level*.55;g.strokeStyle=level>3?'#d9d7fe':'#a9b5ed';g.stroke();
+  if(!level){
+   g.beginPath();g.arc(u,v,1.3+random()*1.7,0,Math.PI*2);
+   g.fillStyle=treeColors[Math.floor(random()*5)];g.fill();return;
+  }
+  for(const dir of [-1,1])branch(u,v,angle*.83+dir*(.28+random()*.65),length*(.66+random()*.17),level-1);
+ }
+ branch(95,124,0,34,6);
+}
+function treeNodeLink(id,title,symbol,subtitle,color){
+ return '<a class="treeLeaf" style="--twig:'+color+'" href="'+treeHref(id)+'">'+
+  '<span class="treeSymbol">'+esc(symbol)+'</span><span>'+esc(title)+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</span>'+ico('chev')+'</a>';
+}
+function drawTree(){
+ treeObserver.disconnect();
+ const groups=treeGroups.get(state.sec);
+ const [,requested,read]=location.hash.split('/');
+ const focus=treeNodes.get(requested);
+ const node=focus?.group.section===state.sec?focus:null;
+ const group=node?.group;
+ const list=groups.flatMap(g=>g.members);
+ const title=state.sec==='mv'?'Математический анализ':'ТФКП';
+ const search='<label class="treeSearch">'+ico('search')+'<input id="treeQuery" type="search" placeholder="Найти в дереве" aria-label="Найти в дереве"></label>';
+ const bar='<div class="treeBar">'+(node?'<a class="treeBack" href="#'+state.sec+'">← Все темы</a>':'<span>'+groups.length+' тем</span>')+search+'</div>';
+ let center,left,right;
+ if(!node){
+  const leaves=groups.map(g=>treeNodeLink(g.first,g.title,g.symbol,cardCount(g.members.reduce((n,c)=>n+1+treeNodes.get(c.id).extras.length,0)),g.color));
+  left=leaves.slice(0,5).join('');right=leaves.slice(5).join('');
+  center='<canvas id="treeArt" aria-hidden="true" width="380" height="260"></canvas><h3>'+title+'</h3>';
+ }else{
+  const side=(links,label,arrow)=>links.size?'<h4>'+label+'</h4>'+[...links].map(id=>{
+   const neighbor=treeNodes.get(id);
+   return treeNodeLink(id,neighbor.card.title,arrow,'',neighbor.group.color);
+  }).join(''):'';
+  left=side(node.prev,'Что вспомнить','↖');
+  right=side(node.next,'Куда дальше','↗');
+  center='<small>'+esc(group.title)+'</small><h3>'+esc(node.card.title)+'</h3>'+
+   [node.card,...node.extras].map(c=>{
+    let label=treeType(c);
+    if(c.kind==='proof'&&node.extras.length>1)label=c.title.split('. ').pop();
+    return '<a class="treeRead" href="'+treeHref(requested)+'/'+c.id+'" title="'+esc(c.title)+'">'+esc(label)+' ↘</a>';
+   }).join('');
+ }
+ const map='<div id="treeMap" class="'+(node?'focused':'overview')+'"><svg id="treeLines" aria-hidden="true"></svg><div class="treeSide">'+left+'</div><div id="treeCenter" style="--twig:'+(group?.color||'var(--accent)')+'">'+center+'</div><div class="treeSide">'+right+'</div></div>';
+ const chosen=node&&[node.card,...node.extras].find(c=>c.id===read);
+ if(chosen)state.open.add(chosen.id);
+ const content=chosen?'<div id="treeReader"><a class="treeBack" href="'+treeHref(requested)+'">↑ К ветке</a>'+card(chosen)+'</div>':'';
+ $('cards').innerHTML='<div class="knowledge">'+bar+'<div id="treeResults" hidden></div>'+map+content+'<div id="treeTopics"></div></div>';
+ for(const link of $('cards').querySelectorAll('#treeReader .mathPair a,#treeReader .lab-back')){
+  const id=link.hash.split('/')[1];
+  const root=treeRoot.get(id);
+  if(root)link.href=treeHref(root)+'/'+id;
+ }
+ $('treeResults').onclick=e=>{
+  if(e.target.closest('a')?.hash===location.hash){
+   $('treeQuery').value='';
+   $('treeResults').hidden=true;
+   $('treeMap').scrollIntoView({block:'center'});
+  }
+ };
+ $('listcount').textContent='';
+ $('subjectDocs').hidden=true;
+ const row=c=>'<a class="treeRow" href="'+treeHref(c.id)+'" '+(requested===c.id?'aria-current="true"':'')+'><span>'+esc(c.title)+'</span><small>'+treeType(c)+'</small></a>';
+ if(group)$('treeTopics').innerHTML='<h3>'+esc(group.title)+'</h3>'+group.members.map(row).join('');
+ $('treeQuery').oninput=e=>{
+  const query=norm(e.target.value);
+  const box=$('treeResults');
+  box.hidden=!query;
+  if(!query){box.replaceChildren();return}
+  const words=query.split(' ');
+  const hits=list.filter(c=>{
+   const entry=treeNodes.get(c.id);
+   const text=norm([c.title,entry.group.title,...entry.extras.map(a=>a.title)].join(' '));
+   return words.every(w=>text.includes(w));
+  });
+  box.innerHTML=hits.map(row).join('')||'<p>Совпадений нет</p>';
+ };
+ paintTree();
+ treeObserver.observe($('treeMap'));
+ drawBranches();
+ setStatus('Дерево теорем. '+(node?node.card.title:title));
+ requestAnimationFrame(()=>{
+  const target=$(chosen?'treeReader':'catalog');
+  if(target)target.scrollIntoView({block:'start'});
+ });
+}
+
 if(performance.getEntriesByType('navigation')[0]?.type==='reload' && location.hash){
  history.replaceState(null,'',location.pathname+location.search);
 }
