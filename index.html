@@ -344,6 +344,80 @@ math,.katex math{font-family:LemmaMath,math;font-weight:normal;font-style:normal
  .treeBar{gap:6px}
  .treeSearch{padding:8px;width:57%}
 }
+.knowledge .skyBar,.skyModes,.skyTools,.skyHead{display:flex;align-items:center;gap:6px}
+.knowledge .skyBar{justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.skyBar .treeBar{margin:0;flex:1;padding-left:9px}
+.skyModes,.skyTools{border:1px solid #ffffff20;background:#131824eb;padding:4px;border-radius:13px}
+.knowledge .skyBtn{font:inherit;font-size:14px;font-weight:500;cursor:pointer;background:transparent;color:#bec6db;border:0;border-radius:9px;min-height:35px;padding:6px 12px}
+.knowledge .skyBtn:hover,.skyBtn[aria-pressed=true]{color:#fff;background:#363d55}
+.skyStage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #34394a;border-radius:18px;height:clamp(580px,73dvh,830px);background:#090d18;--glass:#101625f0}
+.skySpace{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 30% 65%,#33205055,transparent 58%),radial-gradient(ellipse at 71% 28%,#15396966,transparent 54%),#080c16}
+.skySpace canvas{width:100%;height:100%;cursor:grab;touch-action:none;display:block}
+.skySpace canvas:active{cursor:grabbing}
+.skySpace .skyLabel{position:absolute;top:0;left:0;display:block;text-align:center;padding:0 3px 4px;line-height:1.24;font-size:14px;font-weight:550;letter-spacing:-.01em;color:#edf2ff;text-shadow:0 1px 3px #050913,0 0 6px #050913,0 0 12px #050913;overflow-wrap:anywhere;cursor:pointer;background:none;border:0;font-family:inherit}
+.skyLabel span{display:block;width:40px;height:40px;margin:auto}
+.skyLabel small{display:block;color:var(--star);margin-top:4px;font:500 12px/1.2 system-ui}
+.skySpace .skyLabel:is(:hover,:focus-visible),.skySpace .skyRoot{color:var(--star)}
+.skySpace .skyRoot{font-size:18px;letter-spacing:-.02em}
+.skySpace .skyRoot span{height:56px;width:56px}
+.skyTools{position:absolute;bottom:12px;right:12px;gap:1px;z-index:25}
+.skyTools .skyBtn{font-size:20px;padding:0;min-width:36px}
+.skyTools .skyBtn:nth-child(2){font-size:12px;min-width:50px}
+.skyHint{position:absolute;bottom:24px;left:20px;font-size:12px;color:#99a7c3;pointer-events:none}
+.skyPanel{position:absolute;right:0;top:0;bottom:0;z-index:30;width:min(430px,48%);overflow:auto;overscroll-behavior:contain;background:var(--glass);backdrop-filter:blur(20px);padding:0 16px 16px;border-left:1px solid #ffffff20;scrollbar-width:thin}
+.skyPanel.reading{width:min(720px,72%)}
+.skyHead{position:sticky;top:0;z-index:5;justify-content:space-between;padding:12px 0;background:#111726}
+.skyHead strong{font-size:16px;line-height:1.25}
+.skyHead .skyBtn{font-size:20px}
+.skyPanel .treeRow{padding:14px 3px;flex-direction:column;align-items:flex-start;gap:4px}
+.skyPanel .treeRead{display:block;box-sizing:border-box;text-align:center;--twig:var(--accent)}
+.skyPanel #treeReader>.treeBack{display:none}
+.skyPanel #treeReader{container-type:inline-size}
+.skyPanel .card{padding:12px}
+.skyTip{position:absolute;z-index:24;pointer-events:none;max-width:min(250px,85%);border-radius:10px;padding:9px 13px;background:#1f293deF;font-size:14px;color:#fff;box-shadow:0 3px 25px #0007}
+.knowledge.expanded{position:fixed;inset:0;z-index:1000;background:#0e111a;padding:14px;display:flex;flex-direction:column}
+.expanded .skyStage{flex:1;height:auto}
+body:has(.knowledge.expanded){overflow:hidden}
+.knowledge #treeResults:not([hidden]){position:absolute;z-index:45;width:min(600px,96%);right:0;border:1px solid var(--border);box-shadow:0 15px 40px #0008}
+.knowledge{position:relative}
+.knowledge.expanded #treeResults{top:65px;right:14px}
+@container(max-width:710px){
+ .skyHint{display:none}
+ .skyPanel,.skyPanel.reading{width:100%;box-sizing:border-box}
+ .skySpace .skyLabel{font-size:12px}
+ .skySpace .skyRoot{font-size:15px}
+ .skyLabel small{font-size:10px}
+ .skyBar .treeBar{flex-basis:100%;padding:0}
+ .skyBar .treeSearch{width:65%}
+ .skyBar .treeBar>span{display:none}
+ .skyBar .treeBar:has(>span) .treeSearch{width:100%}
+ .skyStage{height:clamp(635px,78dvh,800px)}
+ .skyTools{bottom:7px;right:7px}
+ .expanded .skyStage{min-height:0}
+}
+@media(max-width:750px){.knowledge.expanded #treeResults{top:112px}}
+.skyLabel.quiet:not(:hover,:focus-visible){color:transparent;text-shadow:none;pointer-events:none}
+.skyLabel.quiet:not(:hover,:focus-visible) small{visibility:hidden}
+.skyLabel.quiet span{pointer-events:auto}
+.skyLabel:hover,.skyLabel:focus-visible{z-index:23!important}
+.skyBody>button.treeRow{display:block;width:100%;text-align:left}
+.skyBody>h3{margin:8px 0 15px}
+.skyBody>small{color:var(--accent)}
+@container(min-width:711px){
+ .skyStage:has(.skyPanel:not([hidden])) .skySpace{right:min(430px,48%)}
+ .skyStage:has(.skyPanel:not([hidden])) .skyHint{display:none}
+ .skyStage:has(.skyPanel:not([hidden])) .skyTools{right:calc(min(430px,48%) + 12px)}
+}
+.skyLabel b{display:block;font:inherit;line-height:1.24}
+.skyLabel:not(:hover,:focus-visible) b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.skyLabel:hover b,.skyLabel:focus-visible b{background:#12192bdf;box-shadow:0 0 12px 5px #12192bdf;border-radius:6px}
+.skySpace .skyLabel{pointer-events:none}
+.skySpace .skyLabel b,.skySpace .skyLabel small,.skySpace .skyLabel span{pointer-events:auto}
+.skySpace .skyLabel span{clip-path:circle(38%)}
+.skyLabel.quiet:not(:hover,:focus-visible) b{pointer-events:none}
+.skyStage:has(.skyPanel.reading:not([hidden])) .skySpace{right:min(720px,72%)}
+.skyStage:has(.skyPanel.reading:not([hidden])) .skyTools{display:none}
+@container(max-width:710px){.skySpace .skyRoot b{font-size:14px}}
 </style></head>
 <body>
 <a class="skip" href="#catalog">К материалам</a>
@@ -1101,7 +1175,7 @@ function refresh(){
  $('saved').setAttribute('aria-pressed',String(state.mode==='saved'));
  $('clear').hidden=!state.query;$('shortcut').hidden=!!state.query;
  if(tree){drawTree();return}
- treeObserver.disconnect();
+ treeObserver.disconnect();closeSky();
  if(diagram){drawLab();setStatus('Интерактивные рисунки ТФКП');return}
  if(practice){drawPractice();setStatus('Подготовка к зачёту');return}
  $('cards').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty"><h3>'+(state.mode==='search'?'Совпадений нет':state.mode==='saved'&&!saved.size?'Пока нет закладок':'Нет карточек')+'</h3><p>'+(state.mode==='search'?'Попробуйте название закона, фамилию автора или номер билета.':state.mode==='saved'&&!saved.size?'Нажмите значок закладки у карточки, чтобы вернуться к ней перед экзаменом.':'Выберите другую тему или предмет.')+'</p><button data-reset>Открыть справочник</button></div>';
@@ -1197,6 +1271,347 @@ $('dialogclose').onclick=()=>$('sourcesdialog').close();
 $('sourcesdialog').addEventListener('click',e=>{if(e.target!==$('sourcesdialog'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 doc.addEventListener('keydown',e=>{if(!$('upcoming').hidden||$('sourcesdialog').open||sessionFour(state.sec[0]))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('query').focus();$('query').select()}else if(e.key==='Escape'&&doc.activeElement===$('query')&&$('query').value){$('query').value='';applySearch()}});
 window.addEventListener('hashchange',readRoute);
+let skyMode=true, skyWide=false, skyObserver;
+function closeSky(){
+ skyObserver?.disconnect();
+ skyObserver=null;
+ skyWide=false;
+}
+function mountSky(groups,node,chosen,title,row){
+ const host=$('treeMap').parentElement;
+ const map=$('treeMap'), topics=$('treeTopics'), reader=$('treeReader');
+ const toolbar=document.createElement('div');
+ toolbar.className='skyBar';
+ toolbar.innerHTML='<div class="skyModes"><button class="skyBtn">3D</button><button class="skyBtn">Схема</button></div>';
+ toolbar.append(host.querySelector('.treeBar'));
+ host.prepend(toolbar);
+ const [spaceMode,flatMode]=toolbar.querySelectorAll('button');
+ function switchMode(value){
+  skyWide=false;
+  skyMode=value;
+  drawTree();
+ }
+ spaceMode.onclick=()=>switchMode(true);
+ flatMode.onclick=()=>switchMode(false);
+ spaceMode.setAttribute('aria-pressed',skyMode);
+ flatMode.setAttribute('aria-pressed',!skyMode);
+ if(!skyMode)return;
+ host.classList.toggle('expanded',skyWide);
+ map.hidden=true;
+ const stage=document.createElement('div');
+ stage.className='skyStage';
+ stage.innerHTML='<div class="skySpace"><canvas aria-label="Вращение карты" tabindex="0"></canvas><div class="skyTip" hidden></div></div>'+
+ '<div class="skyHint">Перетащи, чтобы повернуть · Shift + колесо для масштаба</div>'+
+ '<div class="skyTools"></div><aside class="skyPanel" hidden><div class="skyHead"><strong></strong><button class="skyBtn" aria-label="Закрыть панель">×</button></div><div class="skyBody"></div></aside>';
+ map.after(stage);
+ const scene=stage.firstChild,canvas=scene.firstChild,tip=scene.lastChild;
+ const panel=stage.lastChild,body=panel.lastChild,tools=stage.querySelector('.skyTools');
+ function showPanel(caption,html,read=false){
+  panel.querySelector('strong').textContent=caption;
+  panel.classList.toggle('reading',read);
+  body.innerHTML=html;
+  panel.hidden=false;
+  panel.scrollTop=0;
+  tip.hidden=true;
+ }
+ function hidePanel(){
+  if(chosen)location.hash=treeHref(node.card.id);
+  else panel.hidden=true;
+ }
+ panel.querySelector('button').onclick=hidePanel;
+ function groupPanel(g){
+  showPanel(g.title,g.members.map(row).join(''));
+ }
+ function focusPanel(){
+  const center=map.querySelector('#treeCenter');
+  const links=[...center.querySelectorAll('.treeRead')].map(a=>a.outerHTML).join('');
+  showPanel(node.group.title,'<h3>'+esc(node.card.title)+'</h3>'+links+'<h4>По теме</h4>'+node.group.members.map(row).join(''));
+ }
+ if(chosen){
+  showPanel(node.group.title,'',true);
+  body.append(reader);
+ }else if(node&&host.clientWidth>710)focusPanel();
+ topics.hidden=true;
+ const results=$('treeResults');
+ const query=$('treeQuery');
+ query.addEventListener('focus',()=>{if(query.value)query.oninput({target:query})});
+ host.addEventListener('pointerdown',e=>{
+  if(!results.contains(e.target)&&e.target!==query)results.hidden=true;
+ });
+
+ results.onclick=e=>{
+  if(e.target.closest('a')?.hash===location.hash){
+   results.hidden=true;
+   $('treeQuery').value='';
+   focusPanel();
+  }
+ };
+ $('treeQuery').onkeydown=e=>{
+  if(e.key==='Enter')results.querySelector('a')?.click();
+ };
+ host.onkeydown=e=>{
+  if(document.querySelector('dialog[open]'))return;
+  if(e.key!=='Escape')return;
+  if(!results.hidden){results.hidden=true;$('treeQuery').value=''}
+  else if(!panel.hidden)hidePanel();
+  else if(skyWide)expand();
+ };
+ const palette=['#64e6c6','#68c9ff','#ba98ff','#ffbf76','#fc90bc','#6ae4ef','#9cafff','#d69afd','#ff987e','#90dfaf'];
+ function neighbor(id,relation){
+  const n=treeNodes.get(id);
+  return {title:n.card.title,caption:relation,color:n.group.color,href:treeHref(id)};
+ }
+ const nodes=node?[...[...node.prev].map(id=>neighbor(id,'Что вспомнить')),...[...node.next].map(id=>neighbor(id,'Куда дальше'))]:
+ groups.map((g,i)=>({title:g.title,caption:cardCount(g.members.reduce((n,c)=>n+1+treeNodes.get(c.id).extras.length,0)),
+ color:palette[i],group:g,action:()=>groupPanel(g)}));
+ const root={title:node?node.card.title:title,caption:node?'Открыть материал':'Все темы',color:'#ffd188',
+ action:node?focusPanel:()=>showPanel(title,groups.map((g,i)=>'<button class="skyBtn treeRow" data-topic="'+i+'">'+esc(g.title)+'</button>').join(''))};
+ panel.addEventListener('click',e=>{
+  const button=e.target.closest('[data-topic]');
+  if(button)groupPanel(groups[button.dataset.topic]);
+ });
+ let spin=0,pitch=0,zoom=1,drag,frame=0,hot=null,hoverCard=null;
+ const all=[...nodes,root];
+ for(const item of all){
+  const el=document.createElement(item.href?'a':'button');
+  el.className='skyLabel'+(item===root?' skyRoot':'');
+  if(item.href)el.href=item.href;
+  else el.onclick=item.action;
+  el.style.setProperty('--star',item.color);
+  el.innerHTML='<span></span><b>'+esc(item.title)+'</b><small>'+esc(item.caption)+'</small>';
+  el.onpointerenter=()=>{hot=item;hoverCard=null;tip.hidden=true;invalidate()};
+  el.onpointerleave=()=>{hot=null;invalidate()};
+  scene.append(el);
+  item.el=el;
+ }
+ const ctx=canvas.getContext('2d');
+ let seed=1057;
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ const stars=Array.from({length:690},()=>[random(),random(),random()]);
+ const hits=[];
+ function sphere(x,y,r,color,glow){
+  ctx.save();
+  ctx.shadowColor=color;
+  ctx.shadowBlur=glow;
+  const light=ctx.createRadialGradient(x-r*.32,y-r*.4,r*.05,x,y,r);
+  light.addColorStop(0,'#fff');
+  light.addColorStop(.4,color);
+  light.addColorStop(1,color+'88');
+  ctx.fillStyle=light;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+ }
+ function line(x,y,u,v,color,bend=0){
+  ctx.beginPath();ctx.moveTo(x,y);
+  ctx.quadraticCurveTo((x+u)/2-(v-y)*bend,(y+v)/2+(u-x)*bend,u,v);
+  ctx.strokeStyle=color;ctx.stroke();
+ }
+ function paint(){
+  frame=0;
+  const w=scene.clientWidth,h=scene.clientHeight;
+  if(!w||!h)return;
+  const ratio=Math.min(2,window.devicePixelRatio);
+  if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio)){
+   canvas.width=w*ratio;canvas.height=h*ratio;
+  }
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
+  for(const [x,y,t] of stars){
+   ctx.fillStyle='rgba(190,214,255,'+(.08+.52*t*t)+')';
+   ctx.fillRect(((x+spin*t*.024)%1+1)%1*w,((y+pitch*t*.02)%1+1)%1*h,t*1.6+.3,t*1.6+.3);
+  }
+  const compact=w<710,cx=w/2,cy=h*(compact&&!node ? .36 : .45);
+  const orbitSize=Math.min(w*.275,h*.395);
+  for(let n=0;n<3;n++){
+   ctx.beginPath();
+   ctx.ellipse(cx,cy,orbitSize*(1+n*.19),orbitSize*(.33+n*.12),-.48+n*.19+spin*.1,0,Math.PI*2);
+   ctx.strokeStyle='#a1b7ff19';ctx.lineWidth=.8;ctx.stroke();
+  }
+  for(const [a,t,l] of stars){
+   const angle=a*2*Math.PI+spin*.1, radius=(.7+t*.64)*orbitSize;
+   const dx=Math.cos(angle)*radius,dy=Math.sin(angle)*radius*(.29+l*.27);
+   ctx.fillStyle='rgba(179,188,253,'+(.065+l*.28)+')';
+   ctx.fillRect(cx+dx*.94+dy*.34,cy-dx*.34+dy*.94,l*1.65+.25,l*1.65+.25);
+  }
+  const count=nodes.length;
+  const width=compact?Math.min(186,w*.46):Math.min(204,w*.214);
+  function project(item,i){
+   const a=2*Math.PI*i/count-Math.PI/2;
+   let x=Math.cos(a)*w*.37,y=Math.sin(a)*h*.331;
+   if(compact){
+    const rowIndex=Math.floor(i/2);
+    x=(i%2?1:-1)*w*.24;
+    if(count%2&&i===count-1)x=0;
+    const rows=Math.ceil(count/2);
+    const levels=rows===5?[.058,.207,.514,.66,.807]:rows===3?[.064,.245,.705]:rows===2?[.135,.725]:[.14];
+    y=h*levels[rowIndex]-cy;
+   }
+   const z=Math.sin(3*a+.3)*Math.min(w,h)*.15;
+   const xx=x*Math.cos(spin)+z*Math.sin(spin);
+   const zz=z*Math.cos(spin)-x*Math.sin(spin);
+   const yy=y*Math.cos(pitch)-zz*Math.sin(pitch);
+   const depth=zz*Math.cos(pitch)+y*Math.sin(pitch);
+   const scale=1/(1-depth/Math.max(w,h)/(compact?5:2));
+   return {item,x:cx+xx*scale*zoom,y:cy+yy*scale*zoom,depth,scale};
+  }
+  const points=nodes.map(project).sort((a,b)=>a.depth-b.depth);
+  hits.length=0;
+  for(const {item,x,y} of points){
+   ctx.lineWidth=item===hot?2:1.2;
+   const gradient=ctx.createLinearGradient(cx,cy,x,y);
+   gradient.addColorStop(0,'#cab6ff66');gradient.addColorStop(1,item.color+(hot===item?'ff':'bb'));
+   line(cx,cy,x,y,gradient,.13);
+  }
+  ctx.lineWidth=1;
+  for(const {item,x,y,scale} of points){
+   const members=item.group?.members||[],cluster=[];
+   const radius=(compact?26:42)*scale*Math.min(zoom,1.8);
+   for(let j=0;j<members.length;j++){
+    const angle=Math.PI*(1+(j*.618)%1);
+    const r=radius*(.58+.79*Math.sqrt((j+.2)/members.length));
+    const u=x+r*Math.cos(angle),v=y+r*Math.sin(angle)*.81-4;
+    let parent={x,y};
+    for(const point of cluster){
+     if(Math.hypot(u-point.x,v-point.y)<Math.hypot(u-parent.x,v-parent.y))parent=point;
+    }
+    line(parent.x,parent.y,u,v,item.color+'99',.04);
+    if(j%4===0)line(x,y,u,v,item.color+'44');
+    sphere(u,v,(compact?1.8:2.7)*scale,item.color,6);
+    cluster.push({x:u,y:v,card:members[j]});
+   }
+   hits.push(...cluster);
+   const aura=ctx.createRadialGradient(x,y,0,x,y,48);
+   aura.addColorStop(0,item.color+'55');aura.addColorStop(1,item.color+'00');
+   ctx.fillStyle=aura;ctx.fillRect(x-48,y-48,96,96);
+   sphere(x,y,(item===hot?15:11)*scale,item.color,item===hot?32:20);
+  }
+  if(hoverCard){
+   const start=hits.find(p=>p.card===hoverCard);
+   const related=treeNodes.get(hoverCard.id);
+   if(start){
+    ctx.save();ctx.setLineDash([4,5]);ctx.lineWidth=1.5;
+    for(const hit of hits){
+     if(!related.prev.has(hit.card.id)&&!related.next.has(hit.card.id))continue;
+     line(start.x,start.y,hit.x,hit.y,'#e1eaffb0',-.09);
+     sphere(hit.x,hit.y,4,'#c9ddff',12);
+    }
+    sphere(start.x,start.y,5,'#ffde97',14);
+    ctx.restore();
+   }
+  }
+  for(const tilt of [-.5,.36]){
+   ctx.beginPath();ctx.ellipse(cx,cy,40,12,tilt+spin*.24,0,Math.PI*2);
+   ctx.strokeStyle='#ffdc9980';ctx.stroke();
+  }
+  sphere(cx,cy,19,root.color,36);
+  const positions=[...points,{item:root,x:cx,y:cy,scale:1}];
+  const occupied=[];
+  for(const {item,x,y,scale} of positions.reverse()){
+   const el=item.el,main=item===root;
+   const size=main?Math.min(244,w*.67):width;
+   el.style.width=size+'px';
+   const left=Math.max(2,Math.min(w-size-2,x-size/2)),top=y-(main?28:20);
+   el.firstChild.style.transform='translateX('+(x-size/2-left)+'px)';
+   const rect={l:left,t:top+30,r:left+size,b:top+el.offsetHeight};
+   const overlap=occupied.some(b=>rect.l<b.r&&rect.r>b.l&&rect.t<b.b&&rect.b>b.t);
+   const clipped=x<0||x>w||y<0||y>h;
+   const quiet=!main&&overlap&&item!==hot;
+   el.classList.toggle('quiet',quiet);
+   el.style.visibility=clipped?'hidden':'visible';
+   el.style.zIndex=main?21:item===hot?22:Math.round(scale*10);
+   el.style.transform='translate('+left+'px,'+top+'px)';
+   if(!quiet&&!clipped)occupied.push(rect);
+  }
+ }
+ function invalidate(){
+  if(!frame)frame=requestAnimationFrame(paint);
+ }
+ function scaleBy(factor){
+  zoom=Math.max(.65,Math.min(2.5,zoom*factor));
+  reset.textContent=Math.round(100*zoom)+'%';
+  invalidate();
+ }
+ function expand(){
+  skyWide=!skyWide;
+  host.classList.toggle('expanded',skyWide);
+  wide.textContent=skyWide?'↙':'⛶';
+  wide.title=skyWide?'Свернуть':'На весь экран';
+  wide.setAttribute('aria-label',wide.title);
+  wide.focus({preventScroll:true});
+ }
+ function tool(symbol,name,action){
+  const b=document.createElement('button');
+  b.className='skyBtn';b.title=name;b.setAttribute('aria-label',name);
+  b.textContent=symbol;b.onclick=action;tools.append(b);
+  return b;
+ }
+ tool('−','Отдалить',()=>scaleBy(.85));
+ const reset=tool('100%','Сбросить вид',()=>{spin=pitch=0;zoom=1;scaleBy(1)});
+ tool('+','Приблизить',()=>scaleBy(1/.85));
+ tool('↺','Повернуть влево',()=>{spin-=.25;invalidate()});
+ tool('↻','Повернуть вправо',()=>{spin+=.25;invalidate()});
+ const wide=tool(skyWide?'↙':'⛶',skyWide?'Свернуть':'На весь экран',expand);
+ function pick(e){
+  const rect=canvas.getBoundingClientRect();
+  const x=e.clientX-rect.left,y=e.clientY-rect.top;
+  let nearest,distance=8;
+  for(const p of hits){
+   const delta=Math.hypot(p.x-x,p.y-y);
+   if(delta<distance){nearest=p;distance=delta}
+  }
+  return nearest;
+ }
+ canvas.onpointerdown=e=>{
+  hoverCard=null;
+  canvas.setPointerCapture(e.pointerId);
+  tip.hidden=true;
+  drag={x:e.clientX,y:e.clientY,spin,pitch};
+ };
+ canvas.onpointermove=e=>{
+  if(drag){
+   spin=drag.spin+(e.clientX-drag.x)*.008;
+   pitch=drag.pitch-(e.clientY-drag.y)*.008;
+   invalidate();return;
+  }
+  const hit=pick(e);
+  if(hoverCard!==hit?.card){hoverCard=hit?.card;invalidate()}
+  tip.hidden=!hit;
+  canvas.style.cursor=hit?'pointer':'grab';
+  if(hit){
+   tip.textContent=hit.card.title;
+   tip.style.left=Math.max(0,Math.min(scene.clientWidth-tip.offsetWidth,hit.x+10))+'px';
+   tip.style.top=Math.max(0,hit.y-tip.offsetHeight-9)+'px';
+  }
+ };
+ canvas.onpointerleave=()=>{tip.hidden=true;hoverCard=null;invalidate()};
+ canvas.onpointerup=e=>{
+  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5){
+   const hit=pick(e);
+   if(hit)location.hash=treeHref(hit.card.id);
+   else if(!panel.hidden)hidePanel();
+  }
+  drag=null;
+ };
+ canvas.onlostpointercapture=()=>drag=null;
+ scene.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!skyWide&&!e.shiftKey)return;
+  e.preventDefault();scaleBy(e.deltaY>0?.91:1.1);
+ },{passive:false});
+ canvas.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Home')reset.click();
+  if(e.key==='ArrowLeft')spin-=.16;
+  if(e.key==='ArrowRight')spin+=.16;
+  if(e.key==='ArrowUp')pitch+=.16;
+  if(e.key==='ArrowDown')pitch-=.16;
+  invalidate();
+ };
+ skyObserver=new ResizeObserver(invalidate);
+ skyObserver.observe(scene);
+ paint();
+}
+
 // Study paths connect related concepts in a suggested reading order.
 const treeSubjects={
  mv:[
@@ -1342,6 +1757,7 @@ function treeNodeLink(id,title,symbol,subtitle,color){
   '<span class="treeSymbol">'+esc(symbol)+'</span><span>'+esc(title)+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</span>'+ico('chev')+'</a>';
 }
 function drawTree(){
+ skyObserver?.disconnect();
  treeObserver.disconnect();
  const groups=treeGroups.get(state.sec);
  const [,requested,read]=location.hash.split('/');
@@ -1405,12 +1821,12 @@ function drawTree(){
   });
   box.innerHTML=hits.map(row).join('')||'<p>Совпадений нет</p>';
  };
- paintTree();
- treeObserver.observe($('treeMap'));
- drawBranches();
+ mountSky(groups,node,chosen,title,row);
+ if(!skyMode){paintTree();treeObserver.observe($('treeMap'));drawBranches()}
  setStatus('Дерево теорем. '+(node?node.card.title:title));
  requestAnimationFrame(()=>{
-  const target=$(chosen?'treeReader':'catalog');
+  if(skyWide)return;
+  const target=$(!skyMode&&chosen?'treeReader':'catalog');
   if(target)target.scrollIntoView({block:'start'});
  });
 }
